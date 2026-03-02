@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #2B68FF;
+  --color-bg-cream: #FCFAFA;
+  --color-text-dark: #1A1A1A;
+  --color-text-muted: #6B7280;
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), 'Inter', -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@layer utilities {
+  .electro-glow {
+    text-shadow: 0 0 10px rgba(43, 104, 255, 0.3), 0 0 20px rgba(43, 104, 255, 0.1);
+    letter-spacing: 0.1em;
+    font-weight: 900;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 select-none;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-premium;
+  }
+}
