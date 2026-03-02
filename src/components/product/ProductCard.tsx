@@ -20,7 +20,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
     return (
         <div className={cn(
-            "group flex flex-col bg-white rounded-2xl p-6 border border-gray-50 hover:border-transparent transition-all duration-500 hover:shadow-2xl hover:shadow-gray-100",
+            "group flex flex-col bg-white rounded-[6px] p-1 border border-gray-50 hover:border-transparent transition-all duration-500 hover:shadow-2xl hover:shadow-gray-100",
             className
         )}>
             {/* Image Container */}
@@ -36,38 +36,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 />
             </Link>
 
-            {/* Product Info - Order: Name -> Stars -> Price */}
-            <div className="flex flex-col gap-2 mb-6">
-                <Link href={`/product/${product.id}`}>
-                    <h3 className="text-lg font-black text-text-dark hover:text-primary-blue transition-colors line-clamp-1 tracking-tight">
-                        {product.name}
-                    </h3>
-                </Link>
-
-                <div className="flex items-center gap-1 text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={12} fill="currentColor" className="stroke-none" />
-                    ))}
-                    <span className="text-[9px] font-black text-gray-300 ml-1 uppercase">({product.reviewsCount})</span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                    <span className="text-xl font-black text-text-dark tracking-tighter">
-                        {formatPrice(product.price)}
-                    </span>
-                    {product.originalPrice && (
-                        <span className="text-xs font-bold text-gray-300 line-through">
-                            {formatPrice(product.originalPrice)}
-                        </span>
-                    )}
-                </div>
-            </div>
-
-            {/* Actions Section - Only visible on hover */}
-            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+            {/* Actions Section - Always visible on mobile, hover on desktop */}
+            <div className="flex items-center gap-2 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 transform md:translate-y-2 md:group-hover:translate-y-0 opacity-100 translate-y-0 mb-6">
                 <button
                     onClick={() => addToCart(product)}
-                    className="flex-grow h-12 bg-primary-blue text-white rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-blue-100"
+                    className="flex-grow h-12 bg-primary-blue text-white rounded-[6px] font-semibold text-[12px] uppercase tracking-widest flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-blue-100"
                 >
                     <ShoppingCart size={14} />
                     Add To Cart
@@ -76,15 +49,42 @@ export function ProductCard({ product, className }: ProductCardProps) {
                     <button
                         onClick={() => isFavorite ? removeFromWishlist(product.id) : addToWishlist(product)}
                         className={cn(
-                            "w-11 h-11 bg-gray-50 rounded-xl flex items-center justify-center transition-all",
+                            "w-11 h-11 bg-gray-50 rounded-[6px] flex items-center justify-center transition-all",
                             isFavorite ? "text-red-500 bg-red-50" : "text-gray-400 hover:text-red-500 hover:bg-red-50"
                         )}
                     >
                         <Heart size={16} fill={isFavorite ? "currentColor" : "none"} />
                     </button>
-                    <button className="w-11 h-11 bg-gray-50 text-gray-400 rounded-xl flex items-center justify-center hover:text-primary-blue hover:bg-blue-50 transition-all">
+                    <button className="w-11 h-11 bg-gray-50 text-gray-400 rounded-[6px] flex items-center justify-center hover:text-primary-blue hover:bg-blue-50 transition-all">
                         <Eye size={16} />
                     </button>
+                </div>
+            </div>
+
+            {/* Product Info - Order: Name -> Stars -> Price */}
+            <div className="flex flex-col gap-2 mb-6">
+                <Link href={`/product/${product.id}`}>
+                    <h3 className="text-lg font-semibold text-text-dark hover:text-primary-blue transition-colors line-clamp-1 tracking-tight">
+                        {product.name}
+                    </h3>
+                </Link>
+
+                <div className="flex items-center gap-1 text-yellow-400">
+                    {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={16} fill="currentColor" className="stroke-none" />
+                    ))}
+                    <span className="text-[9px] font-black text-gray-300 ml-1 uppercase">({product.reviewsCount})</span>
+                </div>
+
+                <div className="flex items-center justify-between">
+                    <span className="text-xl font-semibold text-text-dark tracking-tighter">
+                        {formatPrice(product.price)}
+                    </span>
+                    {product.originalPrice && (
+                        <span className="text-xs font-bold text-gray-300 line-through">
+                            {formatPrice(product.originalPrice)}
+                        </span>
+                    )}
                 </div>
             </div>
         </div>

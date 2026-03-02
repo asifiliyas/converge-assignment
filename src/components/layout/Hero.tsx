@@ -91,9 +91,9 @@ export function Hero() {
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="flex items-center gap-3 mb-6"
+                                className="flex items-center gap-3 mb-3"
                             >
-                                <div className="w-8 h-8 md:w-10 md:h-10 bg-[#FF3B6B] rounded-full flex items-center justify-center shadow-lg shadow-pink-100">
+                                <div className="w-6 h-6 md:w-8 md:h-8 bg-[#FF3B6B] rounded-full flex items-center justify-center shadow-lg shadow-pink-100">
                                     <Star size={16} className="text-white fill-white" />
                                 </div>
                                 <span className="text-[#FF3B6B] text-[11px] md:text-xs font-black uppercase tracking-[0.2em]">
@@ -105,7 +105,7 @@ export function Hero() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="text-4xl md:text-5xl lg:text-7xl font-black text-black leading-[1.05] mb-6 md:mb-8 tracking-[-0.03em] uppercase"
+                                className="text-2xl md:text-3xl lg:text-5xl font-bold text-black leading-[1.05] mb-2 md:mb-4 tracking-[-0.03em] uppercase"
                             >
                                 {currentItem.title}
                             </motion.h1>
@@ -114,7 +114,7 @@ export function Hero() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.4 }}
-                                className="text-gray-400 text-sm md:text-lg mb-8 md:mb-10 leading-relaxed font-bold tracking-tight"
+                                className="text-gray-400 text-sm md:text-lg mb-4 md:mb-6 leading-relaxed font-semibold tracking-tight"
                             >
                                 {currentItem.description}
                             </motion.p>
@@ -126,7 +126,7 @@ export function Hero() {
                             >
                                 <Link
                                     href="/category"
-                                    className="bg-[#2B68FF] text-white px-8 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest flex items-center gap-3 hover:bg-[#1A54E6] transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-blue-100 group"
+                                    className="bg-[#2B68FF] text-white px-7 py-3 rounded-[6px] font-medium text-xs uppercase tracking-widest flex items-center gap-3 hover:bg-[#1A54E6] transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-blue-100 group"
                                 >
                                     Shop Now
                                     <MoveRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -160,7 +160,7 @@ export function Hero() {
                         <button
                             key={index}
                             onClick={() => handleDotClick(index)}
-                            className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-300 ${currentIndex === index
+                            className={`w-1 h-1 md:w-2 md:h-2 rounded-full transition-all duration-300 ${currentIndex === index
                                 ? "bg-[#FF3B6B] scale-125"
                                 : "bg-gray-200 hover:bg-gray-300"
                                 }`}

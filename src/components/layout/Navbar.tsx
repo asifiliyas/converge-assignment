@@ -68,7 +68,7 @@ export function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        "text-sm font-bold transition-all relative py-1",
+                                        "text-sm font-semibold transition-all relative py-1",
                                         isActive ? "text-primary-blue" : "text-gray-500 hover:text-text-dark"
                                     )}
                                 >
@@ -132,7 +132,7 @@ export function Navbar() {
                             </div>
                         ) : (
                             <div className="hidden md:flex items-center gap-2 ml-2">
-                                <Link href="/auth/signin" className="text-[11px] font-black uppercase tracking-wider bg-text-dark text-white px-6 py-2.5 rounded-xl hover:bg-primary-blue transition-all shadow-lg shadow-gray-100">Login</Link>
+                                <Link href="/auth/signin" className="text-[11px] font-black uppercase tracking-wider bg-text-dark text-white px-6 py-2.5 rounded-[6px] hover:bg-primary-blue transition-all shadow-lg shadow-gray-100">Login</Link>
                             </div>
                         )}
 
@@ -153,7 +153,7 @@ export function Navbar() {
 
                 {/* Mobile Menu */}
                 {isMobileMenuOpen && (
-                    <div className="lg:hidden fixed inset-0 top-[70px] bg-white z-[70] flex flex-col p-8 gap-6 animate-in slide-in-from-top duration-300 overflow-y-auto">
+                    <div className="lg:hidden fixed inset-0 top-[70px] bg-white z-[70] flex flex-col p-8 gap-1 animate-in slide-in-from-top duration-300 overflow-y-auto">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
                             return (

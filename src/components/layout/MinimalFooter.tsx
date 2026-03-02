@@ -3,7 +3,7 @@ import { Twitter, Instagram, Github, Linkedin } from "lucide-react";
 
 export function MinimalFooter() {
     return (
-        <footer className="bg-white border-t border-gray-50 py-12 mt-10">
+        <footer className="bg-white border-t border-gray-50 py-4 mt-10">
             <div className="section-container flex flex-col md:flex-row items-center justify-between gap-8">
 
                 {/* Minimal Identity */}

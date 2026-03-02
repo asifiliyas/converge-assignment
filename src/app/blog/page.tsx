@@ -56,7 +56,7 @@ export default function BlogPage() {
                                 transition={{ delay: idx * 0.1 }}
                                 className="group cursor-pointer"
                             >
-                                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-8 bg-gray-100">
+                                <div className="relative aspect-[16/10] rounded-[6px] overflow-hidden mb-8 bg-gray-100">
                                     <Image
                                         src={post.image}
                                         alt={post.title}

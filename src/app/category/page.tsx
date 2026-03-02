@@ -57,7 +57,7 @@ function CategoryContent() {
                     <button
                         key={cat.slug}
                         onClick={() => setActiveCategory(cat.slug)}
-                        className={`px-10 py-4 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all ${activeCategory === cat.slug
+                        className={`px-10 py-4 rounded-[6px] text-[11px] font-semibold uppercase tracking-widest transition-all ${activeCategory === cat.slug
                             ? "bg-text-dark text-white shadow-2xl shadow-gray-200 scale-105"
                             : "bg-gray-50 text-gray-400 hover:bg-gray-100"
                             }`}

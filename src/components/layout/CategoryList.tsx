@@ -19,13 +19,13 @@ export function CategoryList() {
             <div className="section-container">
                 {/* Section Header */}
                 <div className="flex items-center justify-between mb-8">
-                    <h2 className="text-3xl font-black text-text-dark tracking-tighter uppercase">Browse by Category</h2>
+                    <h2 className="text-3xl font-semibold text-text-dark tracking-tighter">Browse by Category</h2>
 
                     <div className="flex gap-2">
-                        <button className="w-10 h-10 border border-gray-100 rounded-lg flex items-center justify-center hover:bg-white hover:shadow-md transition-all">
+                        <button className="w-10 h-10 border border-gray-100 rounded-sm flex items-center justify-center hover:bg-white hover:shadow-md transition-all">
                             <ChevronLeft size={20} />
                         </button>
-                        <button className="w-10 h-10 bg-primary-blue text-white rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all shadow-lg shadow-blue-100">
+                        <button className="w-10 h-10 bg-primary-blue text-white rounded-sm flex items-center justify-center hover:bg-blue-600 transition-all shadow-lg shadow-blue-100">
                             <ChevronRight size={20} />
                         </button>
                     </div>

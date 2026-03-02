@@ -10,7 +10,7 @@ export default function ContactPage() {
         <div className="flex flex-col min-h-screen">
             <Navbar />
 
-            <main className="flex-grow pt-20 pb-20">
+            <main className="flex-grow pt-10 pb-20">
                 <div className="section-container">
                     <div className="max-w-5xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
@@ -79,7 +79,7 @@ export default function ContactPage() {
                                         <label className="text-xs font-black text-text-dark uppercase tracking-widest">Message</label>
                                         <textarea className="w-full h-40 bg-gray-50 border-2 border-transparent rounded-2xl p-6 font-bold focus:bg-white focus:border-primary-blue/10 outline-none transition-all resize-none" />
                                     </div>
-                                    <button className="w-full h-16 bg-text-dark text-white rounded-2xl font-black flex items-center justify-center gap-3 hover:bg-primary-blue hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-gray-100">
+                                    <button className="w-full h-16 bg-text-dark text-white rounded-[6px] font-semibold flex items-center justify-center gap-3 hover:bg-primary-blue hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-gray-100">
                                         Send Message
                                         <Send size={20} />
                                     </button>
