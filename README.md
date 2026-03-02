@@ -1,36 +1,47 @@
-# Electro - Premium E-commerce Experience
+# Electro - Premium Electronics Store
 
-This project was built as a specialized developer assignment for **Converge Digitals**. It demonstrates a high-performance, pixel-perfect e-commerce platform called **Electro**, focusing on premium aesthetics, smooth user interactions, and clean architecture.
+A state-of-the-art, responsive, and high-performance electronics e-commerce platform built with **Next.js 15**, **Tailwind CSS**, and **Framer Motion**.
 
-## 🚀 Live Demo
-[Insert Deployed URL Here]
+## 🚀 Key Features
 
-## 🛠️ Tech Stack
-- **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS 4.0
+### 🛒 High-Performance Wishlist & Cart
+- **Functional Wishlist**: A fully integrated wishlist system using React Context API and LocalStorage. Users can save items, view them in a dedicated side-drawer, and add them directly to the cart.
+- **Dynamic Shopping Cart**: A real-time cart system that handles adding/removing items and calculating totals without page refreshes.
+- **Action Feed**: Hover-state "Add to Cart" and "Add to Wishlist" buttons for a premium, interactive user experience.
+
+### 📱 Superior Responsiveness & Design
+- **Fully Responsive**: Optimized for every screen size, from mobile phones to ultra-wide monitors.
+- **Modern Aesthetic**: Clean, architectural design with reduced corner rounding for a premium, professional feel.
+- **Dynamic Micro-animations**: Powered by Framer Motion for smooth transitions, hover effects, and slide-in drawers.
+- **Active Navigation**: Intelligent Navbar that highlights the current page (Home, Category, Blog, etc.) with a sleek active-state indicator.
+
+### 📑 Page Overview
+- **Home**: A feature-rich landing page with high-impact hero banners, category browsing, and a 3-row "New Arrivals" showcase.
+- **Category (Shop)**: A filterable product grid for browsing by specific tech categories.
+- **Product Details**: Deep-dive pages showing specifications, pricing, and ratings.
+- **Blog**: A tech-focused editorial section for industry insights.
+- **About/FAQ/Contact**: Essential business pages for information and user support.
+
+## 🛠️ Technology Stack
+- **Framework**: Next.js (App Router)
+- **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
-- **Language**: TypeScript
+- **State Management**: React Context API
+- **Deployment**: Vercel
 
-## ✨ Key Features
-- **Pixel-Perfect UI**: Matches the provided design exactly, including gradients, shadows, and spacing.
-- **Dynamic Product Engine**: Built an internal API/Data layer to manage products, categories, and reviews.
-- **Responsive Design**: Fully optimized for Desktop, Tablet, and Mobile.
-- **Premium Micro-interactions**: Smooth hover effects on product cards and categories.
-- **Dynamic Routing**: Individual product pages with full technical specifications.
-- **Functional Cart Drawer**: A side-sliding cart UI with state management (simulated).
+## ⚙️ Getting Started
 
-## 📂 Architecture
-The project follows a modular architecture:
-- `/src/app`: Next.js App Router pages and layouts.
-- `/src/components`: UI primitives organized by domain (Layout, Product, UI).
-- `/src/lib`: Data management, utility functions, and type definitions.
+First, install the dependencies:
 
-## 🏃 How to Run Locally
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Run development server: `npm run dev`
-4. Open [http://localhost:3000](http://localhost:3000)
+```bash
+npm install
+```
 
----
-Built with ❤️ for Converge Digitals.
+Then, run the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

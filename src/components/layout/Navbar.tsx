@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { Search, ShoppingCart, User, Heart, Menu, X, LogOut } from "lucide-react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { CartDrawer } from "../ui/CartDrawer";
 import { WishlistDrawer } from "../ui/WishlistDrawer";
 import { useCart } from "@/context/CartContext";
@@ -11,6 +13,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import { useAuth } from "@/lib/auth-hooks";
 
 export function Navbar() {
+    const pathname = usePathname();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isWishlistOpen, setIsWishlistOpen] = useState(false);
@@ -26,6 +29,15 @@ export function Navbar() {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const navLinks = [
+        { name: "Home", href: "/" },
+        { name: "Category", href: "/category" },
+        { name: "About Us", href: "/about" },
+        { name: "FAQ", href: "/faq" },
+        { name: "Blog", href: "/blog" },
+        { name: "Contact", href: "/contact" },
+    ];
 
     return (
         <>
@@ -49,12 +61,27 @@ export function Navbar() {
 
                     {/* Menu Items - Desktop */}
                     <div className="hidden lg:flex items-center gap-8 xl:gap-10">
-                        <Link href="/" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">Home</Link>
-                        <Link href="/category" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">Category</Link>
-                        <Link href="/about" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">About Us</Link>
-                        <Link href="/faq" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">FAQ</Link>
-                        <Link href="/blog" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">Blog</Link>
-                        <Link href="/contact" className="text-sm font-bold text-gray-500 hover:text-text-dark transition-all">Contact</Link>
+                        {navLinks.map((link) => {
+                            const isActive = pathname === link.href;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={cn(
+                                        "text-sm font-bold transition-all relative py-1",
+                                        isActive ? "text-primary-blue" : "text-gray-500 hover:text-text-dark"
+                                    )}
+                                >
+                                    {link.name}
+                                    {isActive && (
+                                        <motion.div
+                                            layoutId="nav-underline"
+                                            className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-blue rounded-full"
+                                        />
+                                    )}
+                                </Link>
+                            );
+                        })}
                     </div>
 
                     {/* Icons & Auth */}
@@ -127,10 +154,22 @@ export function Navbar() {
                 {/* Mobile Menu */}
                 {isMobileMenuOpen && (
                     <div className="lg:hidden fixed inset-0 top-[70px] bg-white z-[70] flex flex-col p-8 gap-6 animate-in slide-in-from-top duration-300 overflow-y-auto">
-                        <Link href="/" className="text-xl font-black text-text-dark py-4 border-b border-gray-50" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
-                        <Link href="/category" className="text-xl font-black text-text-dark py-4 border-b border-gray-50" onClick={() => setIsMobileMenuOpen(false)}>Category</Link>
-                        <Link href="/about" className="text-xl font-black text-text-dark py-4 border-b border-gray-50" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
-                        <Link href="/contact" className="text-xl font-black text-text-dark py-4 border-b border-gray-50" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
+                        {navLinks.map((link) => {
+                            const isActive = pathname === link.href;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={cn(
+                                        "text-xl font-black py-4 border-b border-gray-50 transition-colors",
+                                        isActive ? "text-primary-blue" : "text-text-dark"
+                                    )}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                >
+                                    {link.name}
+                                </Link>
+                            );
+                        })}
 
                         <div className="mt-auto pb-10 flex flex-col gap-4">
                             {user ? (
